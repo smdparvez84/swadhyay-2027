@@ -21,12 +21,18 @@ jobs:
       - name: Install dependencies
         run: npm ci || npm install
 
-      - name: Sync Capacitor Android
-        run: npx cap sync android || true
+      - name: Add and sync Capacitor Android
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
 
       - name: Build Debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
